@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Договоры и счета · Учебный банк</title>
+  <link rel="stylesheet" href="/style.css">
+  <style>
+    header nav, .tabs, .row {display:flex; align-items:center; flex-wrap:wrap; gap:16px}
+    .row {justify-content:space-between; margin-bottom:22px}
+    h1 {margin:4px 0}
+    p {margin:6px 0}
+    small, .hint {color:var(--muted)}
+    .tabs {border-bottom:1px solid var(--line); margin-bottom:20px}
+    .tabs button {padding:10px 0; color:var(--muted); background:none; border:0; border-radius:0}
+    .tabs button[aria-pressed=true] {border-bottom:3px solid var(--brand); color:var(--brand)}
+    .fields {grid-template-columns:repeat(auto-fit,minmax(min(240px,100%),1fr)); margin:16px 0}
+    #days {width:75px}
+    #status:not(:empty) {margin:12px 0; font-weight:550}
+    #close label {display:flex;align-items:center}
+    #metrics {display:flex;gap:14px;flex-wrap:wrap;margin-bottom:16px}
+    #metrics div {background:white;border:1px solid var(--line);border-radius:10px;flex:1;padding:12px 18px}
+    #metrics b {font-size:20px;display:block;font-variant-numeric:tabular-nums}
+    td,th {min-width:80px}
+    .num {text-align:right;white-space:nowrap}
+    .ok {color:var(--brand)}
+    .detail {padding:10px;margin-bottom:8px;background:#eff8f7}
+    @media print {header,button,.tabs,#close,#status {display:none} main {width:100%} table {font-size:10px}}
+  </style>
+  <script defer src="/bank.js"></script>
+</head>
+<body>
+<header>
+  <strong>Учебный банк · БелВЭБ</strong>
+  <nav><a href="http://localhost:8081/">Клиенты</a><a href="/atm.html" id="atm" hidden>Банкомат</a></nav>
+</header>
+<main>
+  <div class="row">
+    <div><small>Банковский день</small><h1 id="day">Договоры и счета</h1></div>
+    <form class="actions" id="close">
+      <label>Дней <input type="number" id="days" value="1" min="1" max="366" required></label>
+      <button>Закрыть день</button>
+    </form>
+  </div>
+  <div id="metrics"></div>
+  <nav class="tabs">
+    <button data-tab="contracts" aria-pressed="true">Договоры</button>
+    <button data-tab="accounts">Отчёт по счетам</button>
+    <button data-tab="journal">Проводки</button>
+  </nav>
+  <p role="status" id="status"></p>
+  <section id="contracts">
+    <div class="panel">
+      <div class="row">
+        <h2 style="margin:0">Договоры физических лиц</h2>
+        <button id="new">Новый договор</button>
+      </div>
+      <form id="editor" hidden>
+        <div class="fields">
+          <label>Клиент<select name="clientId" required></select></label>
+          <label>Программа<select name="product" required></select></label>
+          <label>Номер договора<input name="number" maxlength="24" pattern="[A-Za-zА-Яа-яЁё0-9][A-Za-zА-Яа-яЁё0-9\/\-]{0,23}" required></label>
+          <label>Валюта<select name="currency" required></select></label>
+          <label>Сумма, BYN<input type="number" name="amount" min="100" step="0.01" max="999999999.99" required></label>
+          <label>Годовая ставка, %<input type="number" name="rate" min="0.01" max="100" step="0.01" required></label>
+          <label>Дата начала<input type="date" name="start" readonly></label>
+          <label>Срок, месяцев<input type="number" name="months" min="1" max="60" required></label>
+          <label>Дата окончания<input type="date" name="end" readonly></label>
+        </div>
+        <div class="actions"><button>Оформить</button><button type="button" class="secondary" id="cancel">Отмена</button></div>
+        <p class="hint">Ставки учебные. Начало договора совпадает с банковским днём.</p>
+      </form>
+      <div class="scroll" id="list"></div>
+    </div>
+    <div class="panel" id="schedule" hidden>
+      <div class="row"><h2 id="scheduleTitle"></h2><button class="secondary" id="hide">Скрыть</button></div>
+      <div class="scroll" id="payments"></div>
+    </div>
+  </section>
+  <section id="accounts" class="panel" hidden>
+    <h2>Обороты и сальдо в BYN</h2>
+    <p id="totals" class="detail"></p>
+    <div class="scroll" id="balances"></div>
+    <p class="hint">А — активный счёт, П — пассивный. Обороты показаны с начала работы банка.</p>
+  </section>
+  <section id="journal" class="panel" hidden>
+    <h2>Журнал проводок</h2>
+    <div class="scroll" id="entries"></div>
+  </section>
+</main>
+</body>
+</html>

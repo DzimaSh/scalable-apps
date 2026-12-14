@@ -1,0 +1,24 @@
+<project xmlns="http://maven.apache.org/POM/4.0.0">
+  <modelVersion>4.0.0</modelVersion>
+  <parent>
+    <groupId>by.bsuir</groupId>
+    <artifactId>scalable-apps</artifactId>
+    <version>1.0</version>
+  </parent>
+  <artifactId>lab1</artifactId>
+  <properties>
+    <start-class>by.clients.ClientsApplication</start-class>
+  </properties>
+  <build>
+    <resources>
+      <resource><directory>src/main/resources</directory></resource>
+      <resource><directory>../shared</directory></resource>
+    </resources>
+    <plugins>
+      <plugin>
+        <groupId>org.springframework.boot</groupId>
+        <artifactId>spring-boot-maven-plugin</artifactId>
+      </plugin>
+    </plugins>
+  </build>
+</project>

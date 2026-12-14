@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="300" viewBox="0 0 1200 300" role="img" aria-labelledby="title description">
+  <title id="title">Учебный банк</title>
+  <desc id="description">БГУИР, кафедра ПОИТ. Четыре лабораторные работы, вариант 7.</desc>
+  <defs>
+    <linearGradient id="background" x2="1" y2=".35">
+      <stop stop-color="#10283e"/><stop offset="1" stop-color="#104449"/>
+    </linearGradient>
+    <linearGradient id="card" x2="1" y2=".85">
+      <stop stop-color="#86e4cb"/><stop offset="1" stop-color="#39b3a5"/>
+    </linearGradient>
+    <clipPath id="bounds"><rect width="1200" height="300" rx="18"/></clipPath>
+  </defs>
+  <g clip-path="url(#bounds)" font-family="Arial, Helvetica, sans-serif">
+    <rect width="1200" height="300" fill="url(#background)"/>
+    <g fill="none" stroke="#77d7c6" stroke-width="1.25" opacity=".24">
+      <circle cx="1000" cy="210" r="205"/><circle cx="1000" cy="210" r="245"/>
+      <circle cx="1000" cy="210" r="285"/><circle cx="1000" cy="210" r="325"/>
+    </g>
+    <g transform="translate(60 62)">
+      <path d="M0 0H44" stroke="#72dec5" stroke-width="4" stroke-linecap="round"/>
+      <text x="64" y="6" fill="#8fe0cc" font-size="18" font-weight="bold" letter-spacing="3">БГУИР  /  ПОИТ  /  2026</text>
+      <text x="-3" y="100" fill="#fff" font-size="76" font-weight="bold" letter-spacing="-2">Учебный банк</text>
+      <text y="165" fill="#cfe4eb" font-size="26">Лабораторные работы 1–4   ·   Вариант 7</text>
+    </g>
+    <g transform="translate(838 70) rotate(10 132 82)">
+      <rect width="271" height="166" rx="18" fill="#0f263e" stroke="#83c2c1" stroke-width="1.8"/>
+      <rect y="31" width="271" height="31" fill="#366070"/>
+    </g>
+    <g transform="translate(776 73) rotate(-10 132 82)">
+      <rect width="271" height="166" rx="18" fill="url(#card)"/>
+      <path d="M26 40L49 26L72 40ZM30 68H68M26 73H72M34 46V62M44 46V62M54 46V62M64 46V62"
+            stroke="#113948" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+      <text x="245" y="46" text-anchor="end" fill="#113948" font-size="20" font-weight="bold">BYN</text>
+      <g fill="#113948" font-size="24" letter-spacing="2.4">
+        <text x="25" y="135">••••  ••••  ••••</text>
+        <text x="245" y="135" text-anchor="end" font-family="monospace" font-size="21">0002</text>
+      </g>
+    </g>
+  </g>
+</svg>

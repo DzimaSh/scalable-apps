@@ -1,0 +1,24 @@
+#atm { max-width: 470px; margin: 4vh auto; }
+#atm [hidden], #message:empty { display: none; }
+#atm .display {
+  padding: 1.5rem;
+  color: white;
+  background: linear-gradient(115deg, var(--ink), var(--brand));
+  border-radius: 18px 18px 0 0;
+}
+#atm h1 { margin: .4rem 0 0; color: white; }
+#atm .panel { margin: 0; padding: 1.5rem; border-radius: 0 0 18px 18px; }
+#atm button, #atm label { display: block; width: 100%; margin-top: .75rem; }
+#atm input, #atm select { width: 100%; margin-top: .35rem; font-size: 1.1rem; }
+#atm summary { margin-top: 1.2rem; cursor: pointer; color: var(--brand); }
+#atm details p, #cardHint { font-variant-numeric: tabular-nums; }
+#receipt {
+  font: 1rem/1.7 monospace;
+  white-space: pre-line;
+  border-block: 1px dashed var(--muted);
+  padding-block: .9rem;
+}
+@media print {
+  header, #atm .display, #atm button, #outcome { display: none; }
+  body, #atm .panel { background: white; box-shadow: none; border: 0; }
+}

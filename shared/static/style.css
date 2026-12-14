@@ -1,0 +1,60 @@
+:root {
+  --ink: #132d42;
+  --brand: #006d68;
+  --line: #dce4e9;
+  --muted: #516675;
+  font: 16px/1.5 system-ui, sans-serif;
+  color: var(--ink);
+  background: #f4f7fa;
+}
+* { box-sizing: border-box; }
+body { margin: 0; }
+header {
+  background: var(--ink);
+  color: white;
+  padding: 18px max(5%, (100% - 1200px) / 2);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 18px;
+}
+a { color: var(--brand); text-underline-offset: 4px; }
+header a { color: white; }
+main { width: 90%; max-width: 1200px; margin: 32px auto 60px; }
+h1, h2, h3 { margin: 0 0 16px; line-height: 1.2; }
+h1 { font-size: clamp(24px, 4vw, 32px); }
+h2 { font-size: 21px; }
+.panel {
+  background: white;
+  border: 1px solid var(--line);
+  padding: clamp(14px, 3vw, 24px);
+  border-radius: 12px;
+  margin-bottom: 20px;
+}
+.fields { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(210px, 100%), 1fr)); gap: 16px; }
+label { display: grid; gap: 6px; font-size: 14px; font-weight: 500; }
+input, select, button {
+  font: inherit;
+  color: inherit;
+  background: white;
+  border-radius: 7px;
+  border: 1px solid #afc0cd;
+  padding: 9px 12px;
+  min-width: 0;
+}
+input:read-only:not([type=checkbox],[type=radio]) { background: #f4f7fa; }
+input[type=checkbox], input[type=radio] { accent-color: var(--brand); width: 18px; height: 18px; }
+button { background: var(--brand); border-color: var(--brand); color: white; font-weight: 550; cursor: pointer; }
+button:hover { filter: brightness(.9); }
+button:disabled { opacity: .55; cursor: default; }
+.secondary { background: white; color: var(--brand); border: 1px solid #95c7c2; }
+:focus-visible { outline: 3px solid #56b5ce; outline-offset: 2px; }
+.actions { display: flex; align-items: center; flex-wrap: wrap; gap: 10px; }
+.error { color: #b62032; }
+.scroll { overflow-x: auto; }
+table { width: 100%; border-collapse: collapse; font-size: 14px; font-variant-numeric: tabular-nums; }
+th, td { padding: 12px 10px; text-align: left; border-bottom: 1px solid var(--line); }
+th { color: var(--muted); font-weight: 600; background: #f4f7fa; }
+td button { font-size: 14px; padding: 6px 10px; }
+[hidden] { display: none !important; }

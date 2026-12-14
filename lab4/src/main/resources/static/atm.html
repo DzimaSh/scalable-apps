@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Банкомат · Учебный банк</title>
+  <link rel="stylesheet" href="/style.css">
+  <link rel="stylesheet" href="/atm.css">
+  <script defer src="/atm.js"></script>
+</head>
+<body>
+<header><strong>Учебный банк</strong><a href="/">Вернуться в банк</a></header>
+<main id="atm">
+  <div class="display">
+    <span id="cardHint">Учебные операции в BYN</span>
+    <h1>Банкомат</h1>
+  </div>
+  <div class="panel">
+    <p id="message" role="status"></p>
+    <form id="insert" autocomplete="off">
+      <label>Номер карты
+        <input id="card" inputmode="numeric" placeholder="0000 0000 0000 0000" required
+               pattern="[0-9]{4}( ?[0-9]{4}){3}" maxlength="19" title="Введите 16 цифр">
+      </label>
+      <button>Вставить карту</button>
+      <details>
+        <summary>Учебные карты</summary>
+        <p>4000 0000 0000 0002 · PIN 1234</p>
+        <p>5555 5555 5555 4444 · PIN 4321</p>
+      </details>
+    </form>
+    <form id="login" hidden autocomplete="off">
+      <label>Введите PIN-код
+        <input id="pin" type="password" inputmode="numeric" required pattern="[0-9]{4}"
+               maxlength="4" title="Введите 4 цифры">
+      </label>
+      <button>Подтвердить</button>
+    </form>
+    <section id="menu" hidden>
+      <h2>Выберите операцию</h2>
+      <button data-operation="WITHDRAW">Снять наличные</button>
+      <button data-operation="BALANCE">Остаток кредитного счёта</button>
+      <button data-operation="DEPOSIT">Остаток по вкладам</button>
+      <button data-operation="PAYMENT">Оплатить мобильную связь</button>
+    </section>
+    <form id="cash" hidden>
+      <label>Сумма выдачи, BYN
+        <input id="cashAmount" inputmode="numeric" required pattern="[0-9]{1,12}" maxlength="12"
+               title="Введите целое неотрицательное число">
+      </label>
+      <button>Подтвердить снятие</button>
+    </form>
+    <form id="mobile" hidden autocomplete="off">
+      <label>Мобильный оператор
+        <select id="operator" required>
+          <option value="">Выберите оператора</option>
+          <option>A1</option><option>МТС</option><option>life:)</option>
+        </select>
+      </label>
+      <label>Номер телефона, 10 цифр
+        <input id="phone" inputmode="numeric" required pattern="[0-9]{10}" maxlength="10" title="Введите 10 цифр">
+      </label>
+      <label>Сумма платежа, BYN
+        <input id="paymentAmount" inputmode="decimal" required pattern="[0-9]{1,12}([.,][0-9]{1,2})?"
+               title="Введите положительную сумму в рублях и копейках">
+      </label>
+      <button>Проверить платёж</button>
+    </form>
+    <section id="confirm" hidden>
+      <h2>Проверьте данные</h2>
+      <p id="summary"></p>
+      <button id="pay">Подтвердить платёж</button>
+      <button id="edit" class="secondary">Изменить данные</button>
+    </section>
+    <section id="result" hidden>
+      <h2 id="outcome"></h2>
+      <div id="receipt"></div>
+      <button id="print">Распечатать чек</button>
+    </section>
+    <button id="back" class="secondary" hidden>В главное меню</button>
+    <button id="eject" class="secondary" hidden>Забрать карту</button>
+  </div>
+</main>
+</body>
+</html>
