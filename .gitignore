@@ -1,0 +1,10 @@
+.DS_Store
+.idea/
+*.iml
+target/
+tmp/
+tasks/
+*.log
+*.aux
+*.out
+*.synctex.gz

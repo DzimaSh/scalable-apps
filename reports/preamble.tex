@@ -1,0 +1,85 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage{fontspec}
+\setmainfont{Times New Roman}
+\setmonofont{Courier New}[Scale=0.88]
+\usepackage[russian]{babel}
+\usepackage[left=25mm,right=15mm,top=20mm,bottom=20mm]{geometry}
+\usepackage{setspace,indentfirst}
+\onehalfspacing
+\setlength{\parindent}{1.25cm}
+\usepackage{amsmath,booktabs,tabularx,graphicx,fvextra,enumitem}
+\usepackage[hidelinks]{hyperref}
+\setlist{nosep,topsep=4pt}
+\setlength{\emergencystretch}{2em}
+\raggedbottom
+\newcommand{\heading}[1]{\section*{#1}}
+\newcommand{\subheading}[1]{\subsection*{#1}}
+\newcommand{\cover}[2]{
+\thispagestyle{empty}
+\begin{center}
+МИНИСТЕРСТВО ОБРАЗОВАНИЯ РЕСПУБЛИКИ БЕЛАРУСЬ\\[0.5em]
+Учреждение образования\\[0.5em]
+\textbf{«Белорусский государственный университет информатики и радиоэлектроники»}\\[2em]
+Факультет компьютерных систем и сетей\\[0.5em]
+Кафедра программного обеспечения информационных технологий
+\end{center}
+\vspace{3em}
+\begin{center}
+\textbf{ОТЧЁТ}\\[0.5em]
+по лабораторной работе №\,#1\\[0.5em]
+по дисциплине\\[0.5em]
+\textbf{«Современные технологии программирования масштабируемых приложений»}\\[1.5em]
+\textbf{Тема «#2»}\\[0.5em]
+Вариант 7
+\end{center}
+\vspace{2em}
+\hfill\begin{minipage}{0.58\textwidth}
+Выполнил:\\
+магистрант 2 курса магистратуры\\
+факультета компьютерных систем и сетей\\
+группы 556301\\[0.3em]
+\textbf{Шушкевич Дмитрий Витальевич}\\[1.2em]
+Проверила:\\
+доцент кафедры ПОИТ,\\
+кандидат технических наук, доцент\\[0.3em]
+\textbf{Хмелёва Ангелина Владимировна}
+\end{minipage}
+\vfill
+\begin{center}Минск, 2026~г.\end{center}
+\newpage}
+\newcommand{\shot}[3][1]{%
+\begin{center}
+\begin{minipage}{\linewidth}
+\centering
+\includegraphics[width=#1\linewidth]{figures/#2.png}\par
+\vspace{3pt}
+{\small\singlespacing #3\par}
+\end{minipage}
+\end{center}}
+\newcommand{\pair}[3]{%
+\begin{center}
+\begin{minipage}{\linewidth}
+\centering
+\includegraphics[width=.425\linewidth]{figures/#1.png}\hspace{0.04\linewidth}%
+\includegraphics[width=.425\linewidth]{figures/#2.png}\par
+\vspace{3pt}
+{\small\singlespacing #3\par}
+\end{minipage}
+\end{center}}
+\newcommand{\repo}{\href{https://github.com/DzimaSh/scalable-apps}{\texttt{github.com/DzimaSh/scalable-apps}}}
+\newcommand{\sourcefile}[1]{%
+\par\ifdim\dimexpr\pagegoal-\pagetotal\relax<5\baselineskip\newpage\fi\vspace{6pt plus 2pt}
+\noindent\textbf{\small\texttt{\detokenize{#1}}}\par\nopagebreak
+\VerbatimInput[fontsize=\small,baselinestretch=1,breaklines=true,breakanywhere=true,%
+breakautoindent=true,breaksymbolleft={},breakindent=1em]{../#1}}
+\newcommand{\appendices}[1]{
+\clearpage
+\heading{Приложение А. Исходный код}
+Приведены файлы сборки, общие ресурсы, исходный код и тесты модулей, необходимых для запуска работы. Репозиторий проекта — \repo.
+\singlespacing
+\input{files-common.tex}
+\input{files-lab1.tex}
+\ifnum#1>1 \input{files-lab2.tex}\fi
+\ifnum#1>2 \input{files-lab3.tex}\fi
+\ifnum#1>3 \input{files-lab4.tex}\fi
+}
